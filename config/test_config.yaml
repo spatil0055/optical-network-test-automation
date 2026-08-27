@@ -1,0 +1,32 @@
+dut:
+  host: "192.168.1.100"
+  username: "admin"
+  password: "admin"
+  ssh_port: 22
+  interface: "eth0"
+network:
+  dut_ip: "192.168.1.100"
+  server_ip: "192.168.1.200"
+tcp:
+  host: "192.168.1.200"
+  ports: [22, 80, 443]
+udp:
+  host: "192.168.1.200"
+  port: 5001
+performance:
+  ping_count: 4
+  max_packet_loss_percent: 1.0
+  max_latency_ms: 100
+  minimum_throughput_mbps: 10
+vlan:
+  vlan_ids: [10, 20, 30]
+optical:
+  expected_wavelength_nm: 1310
+  wavelength_tolerance_nm: 5
+  tx_power_dbm: {min: -3.0, max: 3.0}
+  rx_power_dbm: {min: -10.0, max: 3.0}
+  temperature_c: {min: 0, max: 85}
+  voltage_v: {min: 3.0, max: 3.6}
+  ber: {max: 1.0e-12}
+api:
+  base_url: "http://192.168.1.200"
